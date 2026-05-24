@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Project Phoenix — Initiative Roadmap</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f4; color: #2c2c2a; padding: 24px 32px; min-height: 100vh; }
+  h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #1a1a18; }
+  .sub { font-size: 12px; color: #888780; margin-bottom: 20px; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; font-size: 11px; color: #5f5e5a; align-items: center; background: #fff; padding: 10px 14px; border-radius: 10px; border: 0.5px solid #e0ddd6; }
+  .li { display: flex; align-items: center; gap: 5px; }
+  .ld { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; }
+  .ld.done        { background: #C0DD97; border: 1.5px solid #639922; }
+  .ld.inprogress  { background: #B5D4F4; border: 1.5px solid #378ADD; }
+  .ld.notstarted  { background: #f1efe8; border: 1.5px solid #c8c6be; }
+  .ld.bottleneck  { background: #B5D4F4; border: 3px solid #E24B4A; box-shadow: 0 0 0 2px rgba(226,75,74,.20); }
+  .sep { width: 1px; height: 16px; background: #e0ddd6; margin: 0 4px; }
+
+  .wrap { overflow-x: auto; border-radius: 12px; border: 0.5px solid #d3d1c7; background: #fff; }
+  table { border-collapse: collapse; min-width: 960px; width: 100%; font-size: 11.5px; }
+  thead th { font-weight: 600; font-size: 10.5px; color: #5f5e5a; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid #d3d1c7; padding: 10px 10px; text-align: center; white-space: nowrap; background: #fafaf8; }
+  thead th.sh { text-align: left; min-width: 148px; padding-left: 14px; }
+  thead th.today { background: #EDF5FF; color: #185FA5; }
+  td { vertical-align: top; padding: 4px 5px; border-bottom: 0.5px solid #ebe9e2; }
+  td.sl { font-size: 10.5px; font-weight: 600; color: #444441; white-space: nowrap; padding: 10px 10px 10px 14px; vertical-align: middle; }
+  .mc { position: relative; min-width: 80px; min-height: 36px; }
+  .mc.today { background: #f4f9ff; }
+
+  .dots { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 4px; min-height: 34px; align-items: flex-start; position: relative; z-index: 2; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; cursor: pointer; flex-shrink: 0; transition: transform .12s, box-shadow .12s; position: relative; z-index: 3; }
+  .dot:hover { transform: scale(1.22); z-index: 20; }
+  .dot.done        { background: #C0DD97; color: #27500A; border: 1.5px solid #639922; }
+  .dot.inprogress  { background: #B5D4F4; color: #0C447C; border: 1.5px solid #378ADD; }
+  .dot.notstarted  { background: #f1efe8; color: #5f5e5a; border: 1.5px solid #c8c6be; }
+  .dot.done.crit       { background: #C0DD97; color: #27500A; border: 3px solid #E24B4A; box-shadow: 0 0 0 2px rgba(226,75,74,.20); }
+  .dot.inprogress.crit { background: #B5D4F4; color: #0C447C; border: 3px solid #E24B4A; box-shadow: 0 0 0 2px rgba(226,75,74,.20); }
+  .dot.notstarted.crit { background: #f1efe8; color: #5f5e5a; border: 3px solid #E24B4A; box-shadow: 0 0 0 2px rgba(226,75,74,.20); }
+
+  .tooltip { display: none; position: fixed; background: #fff; border: 0.5px solid #c8c6be; border-radius: 10px; padding: 10px 12px; font-size: 11.5px; color: #2c2c2a; max-width: 240px; z-index: 9999; pointer-events: none; line-height: 1.55; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .tooltip strong { font-weight: 600; display: block; margin-bottom: 3px; font-size: 12px; }
+  .tooltip .t-status { color: #5f5e5a; font-size: 11px; }
+  .tooltip .t-crit { color: #E24B4A; font-size: 10.5px; font-weight: 600; }
+  .tooltip .t-dep { color: #888780; font-size: 10.5px; margin-top: 3px; }
+
+  #dep-svg { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }
+
+  .footer { margin-top: 16px; font-size: 11px; color: #888780; text-align: center; }
+  .badge-cp { display: inline-block; background: #FAECE7; color: #993C1D; border: 1px solid #D85A30; border-radius: 4px; font-size: 9.5px; font-weight: 700; padding: 1px 5px; margin-left: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<h1>🚀 Project Phoenix — Initiative Roadmap</h1>
+<p class="sub">May → Oct 2026 &nbsp;·&nbsp; Arrows = dependencies &nbsp;·&nbsp; Refreshed 24.05.2026</p>
+
+<div class="legend">
+  <span style="font-weight:600;font-size:11px;margin-right:2px">Status</span>
+  <span class="li"><span class="ld done"></span>Done</span>
+  <span class="li"><span class="ld inprogress"></span>In progress</span>
+  <span class="li"><span class="ld notstarted"></span>Not started</span>
+  <span class="sep"></span>
+  <span class="li"><span class="ld bottleneck"></span>Project bottleneck</span>
+  <span class="sep"></span>
+  <span style="font-size:11px;color:#888780">— dashed = dependency</span>
+</div>
+
+<div class="wrap" style="position:relative;">
+<table id="rt">
+<thead><tr>
+  <th class="sh">Stream</th>
+  <th class="today">May 2026</th>
+  <th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct+</th><th style="color:#aaa">No date</th>
+</tr></thead>
+<tbody id="rtb"></tbody>
+</table>
+</div>
+
+<div class="footer">Project Phoenix · +Simple Group · Data source: Initiative Tracker (Notion) · 24.05.2026</div>
+<div class="tooltip" id="tip"></div>
+
+<script>
+const DATA=[
+  {num:"0",status:"In Progress",stream:"Legacy platform closure",month:5,crit:true,trig:null,name:"Open Viva Closure"},
+  {num:"1",status:"In Progress",stream:"Infrastructure",month:6,crit:true,trig:null,name:"AMS Performance (Server)"},
+  {num:"2",status:"In Progress",stream:"Automatisation AMS + AI",month:5,crit:true,trig:null,name:"InsurePoliceAI — Parent"},
+  {num:"2.b",status:"In Progress",stream:"Automatisation AMS + AI",month:5,crit:false,trig:null,name:"InsurePoliceAI #2.b — ams API foundations"},
+  {num:"3",status:"In Progress",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Applications — InsurePoliceAI & AMS"},
+  {num:"3.a",status:"In Progress",stream:"Automatisation AMS + AI",month:5,crit:false,trig:"2",name:"Applications #3.a — Auto creation via InsurePoliceAI"},
+  {num:"3.b",status:"In Progress",stream:"Automatisation AMS + AI",month:5,crit:false,trig:"2",name:"Applications #3.b — Policy generation automation"},
+  {num:"3.c",status:"Not Started",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Applications #3.c — Subsequent steps automation"},
+  {num:"5",status:"Not Started",stream:"Automatisation AMS + AI",month:7,crit:false,trig:"2",name:"Policy Renewal — InsurePoliceAI & AMS"},
+  {num:"5.a",status:"Not Started",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Renewal #5.a — Pre-checking automation"},
+  {num:"5.b",status:"Not Started",stream:"Automatisation AMS + AI",month:7,crit:false,trig:"2",name:"Renewal #5.b — AI tool for renewals"},
+  {num:"5.c",status:"Not Started",stream:"Automatisation AMS + AI",month:7,crit:false,trig:"2",name:"Renewal #5.c — Auto creation (Austria)"},
+  {num:"6",status:"In Progress",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Premium Refunding — InsurePoliceAI & AMS"},
+  {num:"6.b",status:"In Progress",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"PRB pre-checker v2.0"},
+  {num:"6.c",status:"Not Started",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Online form for Premium Refunding"},
+  {num:"6.d",status:"Not Started",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Automated archiving of PRBs"},
+  {num:"7",status:"In Progress",stream:"Automatisation AMS + AI",month:8,crit:false,trig:"2",name:"Cancellation — InsurePoliceAI & AMS"},
+  {num:"7.b",status:"Not Started",stream:"Automatisation AMS + AI",month:6,crit:false,trig:"2",name:"Cancellation #7.b — ams standard automation"},
+  {num:"7.c",status:"Not Started",stream:"Automatisation AMS + AI",month:8,crit:false,trig:"2",name:"Cancellation #7.c — Full process optimisation"},
+  {num:"8",status:"Not Started",stream:"Automatisation AMS + AI",month:8,crit:false,trig:null,name:"Portfolio Transfer (In) — InsurePoliceAI & AMS"},
+  {num:"8.a",status:"Not Started",stream:"Automatisation AMS + AI",month:7,crit:false,trig:null,name:"Portfolio Transfer (In) #8.a"},
+  {num:"8.b",status:"Not Started",stream:"Automatisation AMS + AI",month:8,crit:false,trig:null,name:"Portfolio Transfer (In) #8.b"},
+  {num:"9",status:"Not Started",stream:"Automatisation AMS + AI",month:9,crit:false,trig:null,name:"Portfolio Transfer (Out)"},
+  {num:"10",status:"Not Started",stream:"Automatisation AMS + AI",month:9,crit:false,trig:null,name:"Returned Mail — AMS Automation"},
+  {num:"11",status:"Not Started",stream:"Automatisation AMS + AI",month:8,crit:false,trig:null,name:"Claims Handling — Online Form"},
+  {num:"20",status:"Not Started",stream:"Automatisation AMS + AI",month:7,crit:false,trig:"2",name:"Auto generation of insurance certificates"},
+  {num:"4",status:"Not Started",stream:"Quality of Service",month:8,crit:false,trig:"2",name:"Change of Address & Bank Details"},
+  {num:"4.a",status:"Not Started",stream:"Quality of Service",month:6,crit:false,trig:"2",name:"Change of address #4.a — ams standard"},
+  {num:"4.b",status:"Not Started",stream:"Quality of Service",month:8,crit:false,trig:"2",name:"Change of address #4.b — Self-Service Portal"},
+  {num:"13",status:"In Progress",stream:"Quality of Service",month:5,crit:false,trig:null,name:"Prepare and Mail Invoices — API & AMS"},
+  {num:"15",status:"In Progress",stream:"Quality of Service",month:9,crit:false,trig:null,name:"AI-Powered Case Preparation"},
+  {num:"18",status:"Not Started",stream:"QoS tracking",month:7,crit:false,trig:"2",name:"Zendesk Deployment"},
+  {num:"19",status:"Not Started",stream:"Data factory",month:7,crit:false,trig:"2",name:"AMS ↔ Metabase Bridge"},
+  {num:"21",status:"Not Started",stream:"Data factory",month:9,crit:false,trig:"2",name:"Data exchange with Hiscox"},
+  {num:"26",status:"Not Started",stream:"Staff upskilling",month:6,crit:false,trig:null,name:"Bub"},
+  {num:"30",status:"Not Started",stream:"Staff upskilling",month:6,crit:false,trig:"5",name:"Cocuzzi Albina"},
+  {num:"22",status:"Not Started",stream:"Staff upskilling",month:10,crit:false,trig:"1",name:"Schirmer Wolfgang"},
+  {num:"27",status:"Not Started",stream:"Staff upskilling",month:10,crit:false,trig:"5",name:"Rühl (Eiselt)"},
+  {num:"34",status:"Not Started",stream:"Staff upskilling",month:10,crit:false,trig:null,name:"Unruh Christina"},
+  {num:"35",status:"In Progress",stream:"Finance automation",month:5,crit:false,trig:null,name:"Share Nabeel findings & Claude automation"},
+  {num:"36",status:"Not Started",stream:"Operational cost accuracy",month:5,crit:false,trig:null,name:"LTV→EBITDA monthly cadence"},
+  {num:"37",status:"Not Started",stream:"Operational cost accuracy",month:5,crit:false,trig:null,name:"Review DACH contracts for cost savings"},
+  {num:"38",status:"Not Started",stream:"Operational cost accuracy",month:6,crit:false,trig:null,name:"Cost per stock police"},
+  {num:"39",status:"In Progress",stream:"Portfolio reduction",month:5,crit:false,trig:null,name:"Finalize portfolio reduction analysis"},
+];
+
+const MONTHS=[5,6,7,8,9,10];
+const MNAMES={5:"May",6:"Jun",7:"Jul",8:"Aug",9:"Sep",10:"Oct+"};
+const STREAM_ORDER=["Legacy platform closure","Infrastructure","Automatisation AMS + AI","Quality of Service","QoS tracking","Data factory","Staff upskilling","Finance automation","Operational cost accuracy","Portfolio reduction"];
+const STREAM_LABELS={"Legacy platform closure":"Legacy platform","Infrastructure":"Infrastructure","Automatisation AMS + AI":"Automation AMS + AI","Quality of Service":"Quality of Service","QoS tracking":"QoS tracking","Data factory":"Data factory","Staff upskilling":"HR / Staff upskilling","Finance automation":"Finance automation","Operational cost accuracy":"Cost accuracy","Portfolio reduction":"Portfolio reduction"};
+
+function sCls(s,c){
+  const l=(s||'').toLowerCase();
+  const base=l.includes('done')?'done':l.includes('progress')?'inprogress':'notstarted';
+  return base+(c?' crit':'');
+}
+
+const grouped={};
+STREAM_ORDER.forEach(s=>{grouped[s]={byMonth:{},noDate:[]}});
+DATA.forEach(d=>{
+  if(!grouped[d.stream])return;
+  if(d.month&&d.month>=5){
+    const m=d.month>=10?10:d.month;
+    if(!grouped[d.stream].byMonth[m])grouped[d.stream].byMonth[m]=[];
+    grouped[d.stream].byMonth[m].push({...d,_dispMonth:m});
+  } else {
+    grouped[d.stream].noDate.push(d);
+  }
+});
+
+const tip=document.getElementById('tip');
+function showTip(e,d){
+  const trigItem=d.trig?DATA.find(x=>x.num===d.trig):null;
+  const deps=DATA.filter(x=>x.trig===d.num);
+  tip.innerHTML=`<strong>#${d.num} — ${d.name}</strong>`
+    +`<div class="t-status">${d.status}${d.month?' · Target: '+MNAMES[Math.min(d.month,10)]+' 2026':''}</div>`
+    +(d.crit?`<div class="t-crit">🔴 Project bottleneck</div>`:'')
+    +(trigItem?`<div class="t-dep">→ Triggered by: #${trigItem.num} ${trigItem.name.slice(0,30)}</div>`:'')
+    +(deps.length?`<div class="t-dep">→ Triggers: ${deps.slice(0,3).map(x=>'#'+x.num).join(', ')}</div>`:'');
+  tip.style.display='block';
+  moveTip(e);
+}
+function moveTip(e){
+  tip.style.left=Math.min(e.clientX+14,window.innerWidth-260)+'px';
+  tip.style.top=(e.clientY-14)+'px';
+}
+document.addEventListener('mousemove',e=>{if(tip.style.display==='block')moveTip(e)});
+document.addEventListener('click',()=>tip.style.display='none');
+
+const dotReg={};
+const tbody=document.getElementById('rtb');
+
+STREAM_ORDER.forEach(stream=>{
+  const g=grouped[stream];
+  const hasAny=MONTHS.some(m=>g.byMonth[m]&&g.byMonth[m].length)||g.noDate.length;
+  if(!hasAny)return;
+  const tr=document.createElement('tr');
+  const tdL=document.createElement('td');
+  tdL.className='sl';
+  tdL.textContent=STREAM_LABELS[stream]||stream;
+  tr.appendChild(tdL);
+  MONTHS.forEach(m=>{
+    const td=document.createElement('td');
+    td.className='mc'+(m===5?' today':'');
+    const div=document.createElement('div');
+    div.className='dots';
+    (g.byMonth[m]||[]).forEach(d=>{
+      const dot=document.createElement('div');
+      dot.className='dot '+sCls(d.status,d.crit);
+      dot.textContent=d.num.length>5?d.num.slice(-4):d.num;
+      dot.dataset.num=d.num;
+      dot.addEventListener('mouseenter',e=>showTip(e,d));
+      dot.addEventListener('mouseleave',()=>tip.style.display='none');
+      div.appendChild(dot);
+      dotReg[d.num]={el:dot,stream,month:m};
+    });
+    td.appendChild(div);
+    tr.appendChild(td);
+  });
+  const tdNo=document.createElement('td');
+  tdNo.className='mc';
+  const divNo=document.createElement('div');
+  divNo.className='dots';
+  g.noDate.forEach(d=>{
+    const dot=document.createElement('div');
+    dot.className='dot '+sCls(d.status,d.crit);
+    dot.textContent=d.num.length>5?d.num.slice(-4):d.num;
+    dot.dataset.num=d.num;
+    dot.addEventListener('mouseenter',e=>showTip(e,d));
+    dot.addEventListener('mouseleave',()=>tip.style.display='none');
+    divNo.appendChild(dot);
+    dotReg[d.num]={el:dot,stream,month:null};
+  });
+  tdNo.appendChild(divNo);
+  tr.appendChild(tdNo);
+  tbody.appendChild(tr);
+});
+
+function drawArrows(){
+  const wrap=document.querySelector('.wrap');
+  let svg=document.getElementById('dep-svg');
+  if(svg)svg.remove();
+  svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.id='dep-svg';
+  svg.setAttribute('width',wrap.scrollWidth);
+  svg.setAttribute('height',wrap.scrollHeight);
+  const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+  ['dep-arrow'].forEach((id,i)=>{
+    const mk=document.createElementNS('http://www.w3.org/2000/svg','marker');
+    mk.setAttribute('id',id);
+    mk.setAttribute('viewBox','0 0 10 10');
+    mk.setAttribute('refX','8');mk.setAttribute('refY','5');
+    mk.setAttribute('markerWidth','5');mk.setAttribute('markerHeight','5');
+    mk.setAttribute('orient','auto-start-reverse');
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M2 2L8 5L2 8');
+    p.setAttribute('fill','none');
+    p.setAttribute('stroke','#aaa9a2');
+    p.setAttribute('stroke-width','1.5');
+    p.setAttribute('stroke-linecap','round');
+    mk.appendChild(p);defs.appendChild(mk);
+  });
+  svg.appendChild(defs);
+  const wRect=wrap.getBoundingClientRect();
+  DATA.filter(d=>d.trig).forEach(d=>{
+    const fr=dotReg[d.trig],tr2=dotReg[d.num];
+    if(!fr||!tr2)return;
+    const fR=fr.el.getBoundingClientRect();
+    const tR=tr2.el.getBoundingClientRect();
+    const fx=fR.left-wRect.left+wrap.scrollLeft+fR.width/2;
+    const fy=fR.top-wRect.top+wrap.scrollTop+fR.height/2;
+    const tx=tR.left-wRect.left+wrap.scrollLeft+tR.width/2;
+    const ty=tR.top-wRect.top+wrap.scrollTop+tR.height/2;
+    const sameRow=fr.stream===tr2.stream;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    let da;
+    if(sameRow){
+      const mx=(fx+tx)/2;
+      da=`M${fx},${fy} C${mx},${fy-20} ${mx},${ty-20} ${tx},${ty}`;
+    } else {
+      const mx=(fx+tx)/2;
+      da=`M${fx},${fy} C${mx},${fy} ${mx},${ty} ${tx},${ty}`;
+    }
+    path.setAttribute('d',da);
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke','#c4c2ba');
+    path.setAttribute('stroke-width','1');
+    path.setAttribute('stroke-dasharray','4 3');
+    path.setAttribute('opacity','0.45');
+    path.setAttribute('marker-end','url(#dep-arrow)');
+    svg.appendChild(path);
+  });
+  wrap.appendChild(svg);
+}
+
+setTimeout(drawArrows,150);
+window.addEventListener('resize',()=>setTimeout(drawArrows,80));
+</script>
+</body>
+</html>
